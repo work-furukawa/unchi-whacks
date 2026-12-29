@@ -62,6 +62,7 @@
     $('time').textContent = seconds;
     $('time-bar').style.transform = `scaleX(${game.state.timeLeft / config.playTimeMs})`;
     $('game-screen').classList.toggle('hurry', seconds <= 5);
+    $('game-screen').classList.toggle('alarm', phase === 'playing' && !game.state.over && seconds <= 5);
   }
 
   // 穴の数ごとの並び。縦長の画面では段を増やす
@@ -209,6 +210,7 @@
   function pause() {
     if (phase !== 'countdown' && phase !== 'playing') return;
     phase = 'paused';
+    renderHud();
     setCountdownText('');
     audio.stopBgm();
     audio.suspend();

@@ -146,6 +146,18 @@ h1 span + span { color: var(--yellow); }
 .hurry .bar i { background: var(--pink); }
 .hurry .clock b { color: #d3203c; }
 
+/* ラスト5秒の警報。1秒に1回の明滅（光の刺激を抑えるため、1秒に3回を超えないこと） */
+.game-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #ff3b3b 25%, #c4001d 100%);
+  opacity: 0;
+}
+.game-screen.alarm::before { animation: alarm 1s ease-in-out infinite; }
+@keyframes alarm { 0%, 100% { opacity: 0; } 25%, 50% { opacity: .95; } }
+
 .stage { position: relative; flex: 1; min-height: 0; margin: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); touch-action: none; cursor: crosshair; }
 .hole { position: absolute; transform: translate(-50%, -50%); }
 
@@ -250,4 +262,5 @@ legend { margin-bottom: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   .sparkle, .countdown b { animation: none; }
+  .game-screen.alarm::before { animation: none; opacity: .85; }
 }
