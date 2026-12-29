@@ -23,8 +23,8 @@ Files: `js/config.js`, `js/engine.js`, `js/storage.js`, `tests/*.test.js`
 - `UT.createGame({difficulty, random}) -> {tick(ms): Event[], hit(i): Event|null, state}`
 - Event: `{type:'spawn'|'hide'|'hit'|'end', hole?, kind?, points?}`
 - `UT.createStorage(backend) -> {data, recordScore(difficulty, score): boolean, setSetting(key, value)}`
-- [ ] テスト → 失敗確認 → 実装 → 成功 → コミット
+- [x] テスト → 失敗確認 → 実装 → 成功 → コミット
 ### Task 2: 絵・音・画面
 Files: `index.html`, `css/style.css`, `js/art.js`, `js/audio.js`, `js/main.js`, `assets/`
 - `UT.art.hole(bg, special)`, `UT.art.poop(kind)`, `UT.audio.{unlock,play,startBgm,stopBgm,setMuted,suspend,resume}`
-- [ ] 実装 → 実ブラウザで確認（全難易度・全背景・全特殊、スマホ縦横、一時停止、保存）→ コミット
+- [x] 実装 → 実ブラウザで確認（全難易度・全背景・全特殊、スマホ縦横、一時停止、保存）→ コミット

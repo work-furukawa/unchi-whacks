@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>うんち叩き</title>
+<meta name="description" content="30秒でどれだけ叩ける？ 飛び出すうんちを退治して自己ベストを目指す、ひとり用の暇つぶしゲーム。">
+<meta name="theme-color" content="#4a2410">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-background="ground" data-screen="title">
+
+<main id="title-screen" class="screen title-screen">
+  <header class="brand">
+    <img class="logo" src="assets/logo.svg" alt="@艦長" width="1024" height="1330">
+    <div>
+      <h1><span>うんち</span><span>叩き</span></h1>
+      <p>30秒でどれだけ叩ける？</p>
+    </div>
+  </header>
+  <div class="menu">
+    <div id="levels" class="levels" role="group" aria-label="難易度を選んでスタート"></div>
+    <div class="tools">
+      <button id="open-settings" class="button">設定</button>
+      <button class="button" data-mute></button>
+    </div>
+  </div>
+</main>
+
+<main id="game-screen" class="screen game-screen" hidden>
+  <header class="hud">
+    <div class="stat"><small>得点</small><b id="score">0</b></div>
+    <div class="clock">
+      <b id="time">30</b>
+      <div class="bar"><i id="time-bar"></i></div>
+    </div>
+    <div class="stat"><small>ベスト</small><b id="best">0</b></div>
+    <button class="button icon" data-mute></button>
+    <button id="pause" class="button icon" aria-label="一時停止"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+  </header>
+  <div id="stage" class="stage"></div>
+  <div id="countdown" class="countdown" aria-live="assertive"></div>
+</main>
+
+<dialog id="pause-dialog" class="panel">
+  <h2>一時停止中</h2>
+  <div class="actions">
+    <button id="resume" class="button primary">つづける</button>
+    <button id="quit" class="button">やめる</button>
+  </div>
+</dialog>
+
+<dialog id="result-dialog" class="panel">
+  <h2 id="result-heading"></h2>
+  <p class="result-score"><b id="result-score"></b>点</p>
+  <p id="result-best"></p>
+  <ul class="tally">
+    <li><span id="tally-normal-icon"></span><b id="tally-normal"></b>匹</li>
+    <li><span id="tally-special-icon"></span><b id="tally-special"></b>匹</li>
+  </ul>
+  <div class="actions">
+    <button id="retry" class="button primary">もう一度</button>
+    <button id="to-title" class="button">タイトルへ</button>
+  </div>
+</dialog>
+
+<dialog id="settings-dialog" class="panel">
+  <h2>設定</h2>
+  <form method="dialog">
+    <fieldset><legend>背景</legend><div id="background-options" class="options"></div></fieldset>
+    <fieldset><legend>特殊なうんち（5点）</legend><div id="special-options" class="options"></div></fieldset>
+    <div class="actions"><button class="button primary">とじる</button></div>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
