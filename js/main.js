@@ -19,6 +19,7 @@
   let holeEls = [];
   let countdown = { elapsed: 0, shown: -1 };
   let lastFrame = 0;
+  let alarm = { on: false, second: 0 };
 
   document.body.insertAdjacentHTML('afterbegin', art.defs);
 
@@ -61,8 +62,25 @@
     $('score').textContent = game.state.score;
     $('time').textContent = seconds;
     $('time-bar').style.transform = `scaleX(${game.state.timeLeft / config.playTimeMs})`;
-    $('game-screen').classList.toggle('hurry', seconds <= 5);
-    $('game-screen').classList.toggle('alarm', phase === 'playing' && !game.state.over && seconds <= 5);
+    $('game-screen').classList.toggle('hurry', game.state.timeLeft <= config.alarmMs);
+    updateAlarm(seconds);
+  }
+
+  // 点滅と警告音は、どちらも残り秒数の変わり目に合わせる
+  function updateAlarm(seconds) {
+    const { timeLeft, over } = game.state;
+    const on = phase === 'playing' && !over && timeLeft <= config.alarmMs;
+    if (on !== alarm.on) {
+      alarm.on = on;
+      // 秒の途中で再開しても、点滅が音とずれないようにする
+      $('game-screen').style.setProperty('--alarm-offset', `${(timeLeft % 1000) - 1000}ms`);
+      $('game-screen').classList.toggle('alarm', on);
+      if (on) audio.setBgmTempo(config.alarmTempo);
+    }
+    if (on && seconds !== alarm.second) {
+      alarm.second = seconds;
+      audio.play('alarm');
+    }
   }
 
   // 穴の数ごとの並び。縦長の画面では段を増やす
@@ -144,6 +162,7 @@
   function startGame(name) {
     difficulty = name;
     game = UT.createGame({ difficulty });
+    alarm.second = 0;
     audio.stopBgm();
     audio.unlock();
     showScreen('game');

@@ -7,6 +7,7 @@ UT.audio = (() => {
   let noise = null;
   let muted = false;
   let bgm = null;
+  let tempo = 1;
 
   // ブラウザの制限で、音はユーザー操作の中で初期化する必要がある
   function unlock() {
@@ -74,6 +75,7 @@ UT.audio = (() => {
       burst({ frequency: 1400, length: 0.12, volume: 0.6 });
       [1047, 1319, 1568, 2093].forEach((f, i) => tone({ from: f, length: 0.22, type: 'triangle', volume: 0.3, delay: i * 0.055 }));
     },
+    alarm: () => [988, 740].forEach((f, i) => tone({ from: f, length: 0.24, type: 'square', volume: 0.11, delay: i * 0.22 })),
     finish: () => [784, 659, 784, 1047].forEach((f, i) => tone({ from: f, length: 0.3, type: 'triangle', volume: 0.35, delay: i * 0.13 })),
   };
 
@@ -91,12 +93,13 @@ UT.audio = (() => {
     const out = ctx.createGain();
     out.gain.value = 0.32;
     out.connect(master);
-    const beat = 30 / bpm;
+    tempo = 1;
     let index = 0;
     let at = ctx.currentTime + 0.05;
     // 少し先の音符まで予約しておき、タイマーの揺れを音に出さない
     const schedule = () => {
       while (at < ctx.currentTime + 0.25) {
+        const beat = 30 / (bpm * tempo);
         const note = MELODY[index % MELODY.length];
         const root = BASS[Math.floor(index / 8) % BASS.length];
         if (note) tone({ from: hz(note), length: beat * 0.85, type: 'square', volume: 0.13, at, out });
@@ -119,6 +122,9 @@ UT.audio = (() => {
 
   return {
     unlock, resume, suspend, startBgm, stopBgm,
+    setBgmTempo(ratio) {
+      tempo = ratio;
+    },
     play(name) {
       if (ctx && !muted) sounds[name]();
     },

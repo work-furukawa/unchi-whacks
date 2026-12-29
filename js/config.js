@@ -4,6 +4,8 @@ globalThis.UT = globalThis.UT || {};
 UT.config = {
   playTimeMs: 30000,
   countdownStepMs: 800,
+  alarmMs: 5000, // 終了前の警報（背景の点滅・警告音・BGMの加速）が続く時間
+  alarmTempo: 1.35, // 警報中のBGMの速さ（通常比）
   points: { normal: 1, special: 5 },
   specialChance: 0.03, // 特殊なうんちが出る確率
   // 1プレイに最低1回は特殊を出す。この範囲（経過割合）から選んだ時刻までに出ていなければ、次を特殊にする
