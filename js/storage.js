@@ -3,7 +3,7 @@ globalThis.UT = globalThis.UT || {};
 
 UT.createStorage = function createStorage(backend) {
   const KEY = 'unchi-tataki:v1';
-  const { difficulties, backgrounds, specials } = UT.config;
+  const { difficulties, backgrounds, costumes, specials } = UT.config;
 
   function load() {
     let raw = null;
@@ -22,6 +22,7 @@ UT.createStorage = function createStorage(backend) {
       best,
       settings: {
         background: Object.hasOwn(backgrounds, s.background) ? s.background : 'ground',
+        costume: Object.hasOwn(costumes, s.costume) ? s.costume : 'classic',
         special: Object.hasOwn(specials, s.special) ? s.special : 'gold',
         muted: s.muted === true,
       },

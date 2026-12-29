@@ -11,8 +11,35 @@ UT.art = (() => {
   const sparkle = (x, y, r, i) =>
     `<path class="sparkle" style="animation-delay:${i * -0.25}s" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
 
+  // 顔や体の上に重ねる衣装。色（特殊かどうか）には影響しない
+  const costumes = {
+    classic: '',
+    beggar: `<path d="M104 78L122 81L119 98L101 95Z" fill="#7d93a8" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M98 85L106 86.5M117 89L125 90.5M109 93L107.5 100" stroke="#fff3d6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70 106L88 101M112 101L130 106" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70 60C68 34 74 22 86 26L94 18L104 27C122 20 130 36 128 60Z" fill="#8a8f5c" ${line}/>
+      <path d="M70 52Q100 62 128 52L128 62H70Z" fill="#5b5f3a"/>
+      <path d="M46 60Q60 54 70 60Q100 70 128 60Q142 53 154 62L147 68L139 67L130 74Q98 82 66 73L58 70L52 72Z" fill="#8a8f5c" ${line}/>
+      <path d="M80 34L95 32L97 47L82 49Z" fill="#d98b5f" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="153" cy="124" rx="7" ry="8" fill="#ffd43b" stroke="${INK}" stroke-width="4"/>
+      <path d="M137 126L140 152Q153 157 166 152L169 126Z" fill="#b9c4cc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M139 137Q153 142 167 137" fill="none" stroke="#e0645c" stroke-width="7"/>`,
+    clown: `<g stroke="${INK}" stroke-width="5"><circle cx="44" cy="92" r="13" fill="#ff5d73"/><circle cx="58" cy="78" r="13" fill="#ff5d73"/><circle cx="40" cy="110" r="11" fill="#ff5d73"/>
+        <circle cx="156" cy="92" r="13" fill="#3fa9f5"/><circle cx="142" cy="78" r="13" fill="#3fa9f5"/><circle cx="160" cy="110" r="11" fill="#3fa9f5"/></g>
+      <path d="M82 100L87 109H77ZM118 100L123 109H113Z" fill="#3fa9f5" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="100" cy="122" r="8.5" fill="#ff2e4d" stroke="${INK}" stroke-width="4"/><circle cx="97" cy="119" r="2.5" fill="#fff"/>
+      <path d="M100 12L73 66Q100 77 127 66Z" fill="#ffd43b" ${line}/>
+      <path d="M90 32L112 36L116 45L84 44ZM78 57Q100 66 122 57L126 65Q100 76 74 65Z" fill="#a86bff"/><path d="M100 12L73 66Q100 77 127 66Z" fill="none" ${line}/>
+      <circle cx="100" cy="13" r="9" fill="#fff" stroke="${INK}" stroke-width="5"/>
+      <path d="M46 148Q52 139 60 146Q67 138 75 146Q83 139 91 147Q100 140 109 147Q117 139 125 146Q133 138 140 146Q148 139 154 148Q148 160 100 160Q52 160 46 148Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
+    king: `<path d="M155 150L166 86" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M155 150L166 86" stroke="#ffd43b" stroke-width="5" stroke-linecap="round"/><circle cx="167" cy="80" r="11" fill="#e8436b" stroke="${INK}" stroke-width="5"/>
+      <path d="M70 48Q100 20 130 48V62H70Z" fill="#c4284a"/>
+      <path d="M68 68L58 26L81 45L100 14L119 45L142 26L132 68Q100 79 68 68Z" fill="#ffc91f" ${line}/>
+      <g stroke="${INK}" stroke-width="4"><circle cx="58" cy="25" r="6" fill="#fff"/><circle cx="100" cy="13" r="7" fill="#fff"/><circle cx="142" cy="25" r="6" fill="#fff"/><path d="M100 46L109 56L100 66L91 56Z" fill="#e8436b" stroke-linejoin="round"/><circle cx="77" cy="58" r="4.5" fill="#3fa9f5" stroke-width="3"/><circle cx="123" cy="58" r="4.5" fill="#3fa9f5" stroke-width="3"/></g>
+      <path d="M100 129C92 121 82 127 78 133C74 137 69 135 68 131C68 142 90 145 100 133C110 145 132 142 132 131C131 135 126 137 122 133C118 127 108 121 100 129Z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`,
+  };
+
   // 底が y=150、幅は約 116
-  function poop(kind) {
+  function poop(kind, costume = 'classic') {
     const special = kind !== 'normal';
     return `<path d="${BODY}" fill="url(#skin-${kind})" ${line}/>
       <path d="M66 101C86 110 112 109 128 103M81 72C92 78 106 77 116 73" fill="none" ${line} stroke-width="4" opacity=".55"/>
@@ -22,6 +49,7 @@ UT.art = (() => {
         <path d="M91 130Q100 143 109 130Z" fill="#e8436b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>
       <g class="face-hit" fill="none" ${line} stroke-width="5"><path d="M75 113L88 125M88 113L75 125M112 113L125 125M125 113L112 125"/><ellipse cx="100" cy="135" rx="7" ry="5" fill="#e8436b"/></g>
       <ellipse cx="66" cy="131" rx="7" ry="4.5" fill="#ff7d94" opacity=".75"/><ellipse cx="134" cy="131" rx="7" ry="4.5" fill="#ff7d94" opacity=".75"/>
+      ${costumes[costume]}
       ${special ? sparkle(48, 74, 13, 0) + sparkle(152, 62, 16, 1) + sparkle(158, 112, 10, 2) : ''}`;
   }
 
@@ -73,7 +101,7 @@ UT.art = (() => {
       <g clip-path="url(#rim-${background})"><g transform="${h.place}"><g class="rise"><g class="poop">${inner}</g></g></g></g></svg>`;
   };
 
-  const icon = (kind) => `<svg viewBox="28 28 146 130" aria-hidden="true">${poop(kind)}</svg>`;
+  const icon = (kind, costume) => `<svg viewBox="22 0 156 162" aria-hidden="true">${poop(kind, costume)}</svg>`;
 
   const stops = (list) => list.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
   const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

@@ -23,5 +23,6 @@ UT.config = {
   },
 
   backgrounds: { ground: '地面', cardboard: 'ダンボール', toilet: 'トイレ', garbage: 'ゴミ捨て場' },
+  costumes: { classic: 'ふつう', beggar: 'ボロボロ', clown: 'ピエロ', king: '王様' },
   specials: { gold: '金色', silver: '銀色', rainbow: '虹色', white: '真っ白' },
 };

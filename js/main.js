@@ -42,13 +42,26 @@
     }
   }
 
+  const optionGroups = {
+    background: { labels: config.backgrounds, picture: (value) => art.hole(value, art.poop('normal', settings.costume)) },
+    costume: { labels: config.costumes, picture: (value) => art.icon('normal', value) },
+    special: { labels: config.specials, picture: (value) => art.icon(value, settings.costume) },
+  };
+
   function renderOptions() {
-    const option = (key, value, label, picture) =>
-      `<label data-background="${key === 'background' ? value : ''}"><input type="radio" name="${key}" value="${value}" ${settings[key] === value ? 'checked' : ''}><span class="picture">${picture}</span><span>${label}</span></label>`;
-    $('background-options').innerHTML = Object.entries(config.backgrounds)
-      .map(([value, label]) => option('background', value, label, art.hole(value, art.poop('normal')))).join('');
-    $('special-options').innerHTML = Object.entries(config.specials)
-      .map(([value, label]) => option('special', value, label, art.icon(value))).join('');
+    for (const [key, { labels }] of Object.entries(optionGroups)) {
+      $(`${key}-options`).innerHTML = Object.entries(labels)
+        .map(([value, label]) => `<label data-background="${key === 'background' ? value : ''}"><input type="radio" name="${key}" value="${value}" ${settings[key] === value ? 'checked' : ''}><span class="picture"></span><span>${label}</span></label>`)
+        .join('');
+    }
+    renderOptionPictures();
+  }
+
+  // 見本にも選択中の衣装を着せる
+  function renderOptionPictures() {
+    for (const [key, { picture }] of Object.entries(optionGroups)) {
+      for (const input of $(`${key}-options`).querySelectorAll('input')) input.nextElementSibling.innerHTML = picture(input.value);
+    }
   }
 
   function showScreen(name) {
@@ -135,7 +148,7 @@
     const el = holeEls[event.hole];
     if (event.type === 'spawn') {
       el.classList.remove('hit');
-      el.querySelector('.poop').innerHTML = art.poop(kindToSkin(event.kind));
+      el.querySelector('.poop').innerHTML = art.poop(kindToSkin(event.kind), settings.costume);
       el.getBoundingClientRect(); // 隠れた位置を確定させてから上げる
       el.classList.add('up');
       audio.play('spawn');
@@ -217,8 +230,8 @@
     $('result-heading').textContent = isRecord ? '自己ベスト更新！' : 'おしまい！';
     $('result-score').textContent = score;
     $('result-best').textContent = `${difficulty} のベスト ${best[difficulty]}点`;
-    $('tally-normal-icon').innerHTML = art.icon('normal');
-    $('tally-special-icon').innerHTML = art.icon(settings.special);
+    $('tally-normal-icon').innerHTML = art.icon('normal', settings.costume);
+    $('tally-special-icon').innerHTML = art.icon(settings.special, settings.costume);
     $('tally-normal').textContent = counts.normal;
     $('tally-special').textContent = counts.special;
     $('result-dialog').classList.toggle('record', isRecord);
@@ -283,6 +296,7 @@
   $('settings-dialog').addEventListener('change', (e) => {
     storage.setSetting(e.target.name, e.target.value);
     document.body.dataset.background = settings.background;
+    if (e.target.name === 'costume') renderOptionPictures();
   });
 
   $('pause').addEventListener('click', pause);

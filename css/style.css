@@ -162,14 +162,14 @@ h1 span + span { color: var(--yellow); }
 .hole { position: absolute; transform: translate(-50%, -50%); }
 
 .rise { transform: translateY(0); }
-.hole .rise { transform: translateY(150px); transition: transform .12s ease-in; }
+.hole .rise { transform: translateY(180px); transition: transform .12s ease-in; }
 .hole.up .rise { transform: none; transition: transform .1s cubic-bezier(.2, 1.5, .5, 1); }
 .hole.hit .rise { transform: none; transition: none; animation: sink .24s forwards; }
 .hole.hit .poop { transform-origin: 100px 150px; animation: squash .24s forwards; }
 .face-hit, .hit .face-ok { display: none; }
 .hit .face-hit { display: block; }
 @keyframes squash { 0% { transform: none; } 35%, 65% { transform: scale(1.25, .45); } 100% { transform: scale(1.1, .6); } }
-@keyframes sink { 0%, 60% { transform: none; } 100% { transform: translateY(150px); } }
+@keyframes sink { 0%, 60% { transform: none; } 100% { transform: translateY(180px); } }
 
 .sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle .7s infinite alternate; }
 @keyframes twinkle { from { transform: scale(.4) rotate(-15deg); } to { transform: scale(1.1); } }
@@ -236,8 +236,8 @@ legend { margin-bottom: 10px; }
 .options input { position: absolute; opacity: 0; }
 .options .picture { display: block; width: 92px; margin: 8px auto 4px; }
 .options label > span:last-child { display: block; padding: 5px; background: var(--paper); border-top: 3px solid var(--ink); }
-#special-options label { background: #bfe6f2; }
-#special-options .picture { width: 72px; }
+.poop-options label { background: #bfe6f2; }
+.poop-options .picture { width: 72px; }
 .options label:has(:checked) { outline: 5px solid var(--pink); }
 .options label:has(:checked) > span:last-child { background: var(--pink); color: #fff; }
 .options label:has(:focus-visible) { box-shadow: 0 0 0 9px #1769ff; }

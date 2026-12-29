@@ -23,14 +23,16 @@ test('自己ベストは難易度別で、上回ったときだけ更新', () =>
 test('設定が残る', () => {
   const b = fake();
   createStorage(b).setSetting('background', 'toilet');
+  createStorage(b).setSetting('costume', 'king');
   assert.equal(createStorage(b).data.settings.background, 'toilet');
+  assert.equal(createStorage(b).data.settings.costume, 'king');
 });
 
 test('壊れたデータや未知の値は初期値に戻す', () => {
-  for (const raw of ['{oops', 'null', '[]', '{"best":{"easy":"x"},"settings":{"background":"moon","special":1}}']) {
+  for (const raw of ['{oops', 'null', '[]', '{"best":{"easy":"x"},"settings":{"background":"moon","costume":"toString","special":1}}']) {
     const { data } = createStorage(fake(raw));
     assert.equal(data.best.easy, 0);
-    assert.deepEqual(data.settings, { background: 'ground', special: 'gold', muted: false });
+    assert.deepEqual(data.settings, { background: 'ground', costume: 'classic', special: 'gold', muted: false });
   }
 });
 
