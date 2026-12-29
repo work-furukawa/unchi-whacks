@@ -84,3 +84,21 @@ test('全難易度: 同時出現数を守り、全部の穴を使う', () => {
     assert.equal(used.size, d.holes);
   }
 });
+
+test('抽選で一度も当たらなくても、特殊が必ず1回は叩ける時間を残して出る', () => {
+  for (const name of Object.keys(config.difficulties)) {
+    // 0.999 は抽選に外れ続け、保証の時刻も最も遅くなる値
+    for (const random of [mid, () => 0.999]) {
+      const g = createGame({ difficulty: name, random });
+      let specials = 0;
+      while (!g.state.over) {
+        for (const e of g.tick(16)) {
+          if (e.type !== 'spawn' || e.kind !== 'special') continue;
+          specials += 1;
+          assert.ok(g.state.timeLeft > 1000);
+        }
+      }
+      assert.equal(specials, 1);
+    }
+  }
+});

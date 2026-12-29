@@ -17,6 +17,9 @@ UT.createGame = function createGame({ difficulty, random = Math.random }) {
   };
   let spawnIn = 300;
   let lastHole = -1;
+  let specialSeen = false;
+  const { from, to } = config.specialGuarantee;
+  const guaranteeAt = config.playTimeMs * (1 - (from + random() * (to - from))); // 残り時間で表す
 
   function clearHole(hole) {
     hole.kind = null;
@@ -30,7 +33,9 @@ UT.createGame = function createGame({ difficulty, random = Math.random }) {
     if (free.length > 1) free = free.filter((i) => i !== lastHole);
     if (!free.length) return;
     const index = free[Math.floor(random() * free.length)];
-    const kind = random() < config.specialChance ? 'special' : 'normal';
+    const guaranteed = !specialSeen && state.timeLeft <= guaranteeAt;
+    const kind = guaranteed || random() < config.specialChance ? 'special' : 'normal';
+    if (kind === 'special') specialSeen = true;
     const hole = state.holes[index];
     hole.kind = kind;
     hole.remaining = level.stayMs * (kind === 'special' ? config.specialStayRatio : 1);
