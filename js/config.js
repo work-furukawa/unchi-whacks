@@ -5,7 +5,7 @@ UT.config = {
   playTimeMs: 30000,
   countdownStepMs: 800,
   points: { normal: 1, special: 5 },
-  specialChance: 0.05, // 特殊なうんちが出る確率
+  specialChance: 0.03, // 特殊なうんちが出る確率
   specialStayRatio: 0.6, // 特殊なうんちの表示時間（通常比）
   holeCooldownMs: 250, // 引っ込んだ穴から次が出るまでの最短時間
 
